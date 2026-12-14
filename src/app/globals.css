@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Paleta: biel + ciepłe, stonowane akcenty (pudrowy róż / taupe).
+ */
+@theme {
+  --color-accent-50: #fbf7f6;
+  --color-accent-100: #f5ecea;
+  --color-accent-200: #e9d7d3;
+  --color-accent-300: #d6b8b1;
+  --color-accent-400: #bf968d;
+  --color-accent-500: #a87b71;
+  --color-accent-600: #8f645b;
+  --color-accent-700: #74514a;
+  --color-ink: #2a2a2e;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+    /* Bezpieczne marginesy na iPadzie/iPhonie w trybie PWA */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  input,
+  textarea,
+  select {
+    /* 16px zapobiega automatycznemu powiększaniu na iOS */
+    font-size: 16px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Komponenty wielokrotnego użytku (Tailwind v4 @utility) */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent-600 text-white hover:bg-accent-700 active:bg-accent-700;
+}
+@utility btn-secondary {
+  @apply btn border border-accent-200 bg-white text-accent-700 hover:bg-accent-50;
+}
+@utility btn-ghost {
+  @apply btn text-stone-600 hover:bg-stone-100;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+}
+@utility card {
+  @apply rounded-2xl border border-stone-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)];
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-stone-700;
+}
+@utility input {
+  @apply block min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-ink
+    placeholder:text-stone-400 focus:border-accent-400 focus:ring-2 focus:ring-accent-200 focus:outline-none;
+}
+@utility h1 {
+  @apply font-serif text-3xl font-medium tracking-tight text-ink md:text-4xl;
+}
+@utility h2 {
+  @apply font-serif text-2xl font-medium text-ink;
+}
+@utility muted {
+  @apply text-sm text-stone-500;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
 }
