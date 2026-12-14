@@ -17,11 +17,16 @@ export const dynamic = "force-dynamic";
 export default async function PublicFormPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const admin = createAdminClient();
-  const { data: link } = await admin
+  const { data: link, error } = await admin
     .from("form_links")
     .select("id, owner_id, client_id, expires_at, used_at")
     .eq("token_hash", sha256(token))
     .maybeSingle();
+  // Błąd serwera (np. zły klucz service_role) nie może wyglądać jak „link wygasł”.
+  if (error) {
+    console.error("Formularz publiczny – błąd odczytu linku:", error.message);
+    throw new Error("Nie udało się wczytać formularza. Spróbuj ponownie za chwilę.");
+  }
 
   const invalid = !link || link.used_at || new Date(link.expires_at) < new Date();
 

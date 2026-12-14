@@ -15,11 +15,15 @@ export async function submitPublicForm(token: string, payload: unknown): Promise
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Uzupełnij formularz." };
 
   const admin = createAdminClient();
-  const { data: link } = await admin
+  const { data: link, error: linkError } = await admin
     .from("form_links")
     .select("id, owner_id, client_id, expires_at, used_at")
     .eq("token_hash", sha256(token))
     .maybeSingle();
+  if (linkError) {
+    console.error("submitPublicForm – błąd odczytu linku:", linkError.message);
+    return { ok: false, error: "Wystąpił błąd serwera. Spróbuj ponownie za chwilę." };
+  }
   if (!link || link.used_at || new Date(link.expires_at) < new Date()) {
     return { ok: false, error: "Link wygasł lub został już wykorzystany. Poproś o nowy." };
   }
