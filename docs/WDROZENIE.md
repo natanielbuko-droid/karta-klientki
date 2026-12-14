@@ -10,7 +10,7 @@ Nigdzie nie wpisuj haseł do kodu. Klucze trafiają wyłącznie do zmiennych śr
 
 1. Wejdź na https://supabase.com → **New project**.
 2. **Region: Central EU (Frankfurt)** – `eu-central-1`. Ustaw silne hasło bazy i zapisz je w menedżerze haseł.
-3. Po utworzeniu: **SQL Editor → New query** → wklej całą zawartość `supabase/migrations/0001_init.sql` → **Run**.
+3. Po utworzeniu: **SQL Editor → New query** → wklej całą zawartość `supabase/migrations/0001_init.sql` → **Run**, a potem tak samo `0002_grants.sql` (uprawnienia ról API).
    Tworzy tabele, polityki RLS, prywatne buckety `photos` i `consents` oraz ich polityki.
 4. **Authentication → Sign In / Providers**:
    - Email: włączony.
