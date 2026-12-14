@@ -7,10 +7,25 @@ function required(name: string): string {
   return value;
 }
 
+/**
+ * Klucz API wklejony do panelu bywa „zabrudzony”: spacja lub nowa linia na końcu
+ * albo zamaskowane znaki „•” skopiowane z ekranu zamiast przyciskiem kopiowania.
+ * Białe znaki usuwamy, a inne niedozwolone znaki zgłaszamy czytelnym błędem.
+ */
+function cleanKey(name: string): string {
+  const value = required(name).trim();
+  if (/[^\x21-\x7e]/.test(value)) {
+    throw new Error(
+      `${name} zawiera niedozwolone znaki (np. „•” albo spację w środku). Skopiuj klucz ponownie przyciskiem kopiowania w Supabase.`,
+    );
+  }
+  return value;
+}
+
 export const env = {
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
-  supabaseServiceRoleKey: () => required("SUPABASE_SERVICE_ROLE_KEY"),
+  supabaseServiceRoleKey: () => cleanKey("SUPABASE_SERVICE_ROLE_KEY"),
   appUrl: () => (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   tokenEncryptionKey: () => required("TOKEN_ENCRYPTION_KEY"),
   google: {
